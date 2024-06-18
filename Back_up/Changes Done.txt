@@ -1,0 +1,2 @@
+Improved exception handling for specific situations:
+>Exception for contacts if user entered a non-number character
