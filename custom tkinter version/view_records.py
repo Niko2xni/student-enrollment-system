@@ -1,59 +1,27 @@
-from tkinter import *
-from tkinter.ttk import Treeview
-import pandas as pd
-import matplotlib.pyplot as plt
-import openpyxl
-from openpyxl import Workbook
+import customtkinter as ctk
 
 
-def load_workbook():
-    display = Toplevel(root)
-    display.title("Display Records")
-    display.geometry("700x500")
-    display.resizable(True, True)
+class ViewRecords(ctk.CTkFrame):
+    def __init__(self, parent, controller):
+        ctk.CTkFrame.__init__(self, parent)
+        self.controller = controller
 
-    file = openpyxl.load_workbook('data.xlsx')
-    sheet = file.active
+        header_lbl = ctk.CTkLabel(self, text="Student Enrollment System",
+             font=("verdana", 25, "bold"))
+        header_lbl.pack(padx=40, expand=True)
 
-    list_values = list(sheet.values)
-    cols = list_values[0]
+        admission_btn = ctk.CTkButton(self, text="Admission",
+                    font=("verdana", 20), width=160, height=50)
+        admission_btn.pack(pady=10)
 
-    tree = Treeview(display, column=cols, show='headings')
-    tree.pack(expand=True, fill='y')
-    scrollbar = Scrollbar(display, orient="horizontal", command=tree.xview)
-    tree.configure(xscrollcommand=scrollbar.set)
-    scrollbar.pack(side="bottom", fill="x")
+        view_records_btn = ctk.CTkButton(self, text="View Records",
+                    font=("verdana", 20), width=160, height=50)
+        view_records_btn.pack(pady=10)
 
-    for col_name in cols:
-        tree.heading(col_name, text=col_name)
+        about_us_btn = ctk.CTkButton(self, text="About Us",
+                    font=("verdana", 20), width=160, height=50)
+        about_us_btn.pack(pady=10)
 
-    for value_tuple in list_values[1:]:
-        tree.insert('', END, values=value_tuple)
-
-
-def load_matplotlib():
-    df = pd.read_excel('data.xlsx')
-
-    program_counts = df.groupby('Program').size()
-    programs = program_counts.index
-    student_counts = program_counts.values
-
-    plt.bar(programs, student_counts, color='green')
-    plt.xlabel("PROGRAMS OFFERED")
-    plt.ylabel("Number of Enrollees")
-    plt.title("Number of Enrollees Per Program")
-    plt.xticks(rotation=0)
-
-    plt.show()
-
-
-back_btn = Button(display_records, text="Back", font="verdana 16 bold", command=lambda: ShowFrame(title_screen))
-back_btn.pack(anchor='nw', padx=20, pady=(20, 0))
-
-matplotlib_btn = Button(display_records, text="Display Matplotlib", font="verdana 20 bold",
-                      command=load_matplotlib)
-matplotlib_btn.pack(pady=(80, 40))
-
-workbook_btn = Button(display_records, text="Display Workbook", font="verdana 20 bold",
-                        command=load_workbook)
-workbook_btn.pack(pady=(0, 20))
+        exit_btn = ctk.CTkButton(self, text="Exit",
+                    font=("verdana", 20), width=160, height=50)
+        exit_btn.pack(pady=(10, 40))
