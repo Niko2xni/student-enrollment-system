@@ -21,5 +21,5 @@ class AdmissionScreen(ctk.CTkFrame):
         freshman_btn.pack(pady=(40, 40))
 
         transferee_btn = ctk.CTkButton(self, text="Transferee", font=("verdana", 20), 
-                    width=160, height=50)
+                    width=160, height=50, command=lambda: controller.show_frame("TransfereeProgram"))
         transferee_btn.pack(pady=(0, 20))
