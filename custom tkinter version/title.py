@@ -26,5 +26,5 @@ class TitleScreen(ctk.CTkFrame):
         about_us_btn.pack(pady=10)
 
         exit_btn = ctk.CTkButton(self, text="Exit",
-                    font=("verdana", 20), width=160, height=50)
+                    font=("verdana", 20), width=160, height=50, command=controller.destroy)
         exit_btn.pack(pady=(10, 40))

@@ -16,7 +16,8 @@ class AdmissionScreen(ctk.CTkFrame):
         header2_lbl = ctk.CTkLabel(self, text="Application Procedure:", font=("verdana", 20, "bold"))
         header2_lbl.pack(anchor='nw', padx=20, pady=(10, 0))
 
-        freshman_btn = ctk.CTkButton(self, text="Freshman", font=("verdana", 20), width=160, height=50)
+        freshman_btn = ctk.CTkButton(self, text="Freshman", font=("verdana", 20), width=160, height=50, 
+                        command=lambda: controller.show_frame("FreshmenProgram"))
         freshman_btn.pack(pady=(40, 40))
 
         transferee_btn = ctk.CTkButton(self, text="Transferee", font=("verdana", 20), 
