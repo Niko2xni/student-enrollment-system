@@ -1,6 +1,8 @@
 import customtkinter as ctk
-from title_screen import TitleScreen
-from view_records import ViewRecords
+from title import TitleScreen
+from admission import AdmissionScreen
+from about import AboutUs
+from record import ViewRecord
 
 # Function for centering the window
 def CenterWindowToDisplay(screen: ctk.CTk, width: int, height: int):
@@ -23,15 +25,29 @@ class MainApplication(ctk.CTk):
         self.geometry(CenterWindowToDisplay(self, 700, 500))
         self.resizable(False, False)
 
+        #Container frame to hold all other frames
         container = ctk.CTkFrame(self)
         container.pack(padx=40, pady=20, fill="both", expand=True)
+        container.rowconfigure(0, weight=1)
+        container.columnconfigure(0, weight=1)
 
-        for frame in (TitleScreen):
+        #Dictionary to hold the frames
+        self.frames = {}
+
+        #Create instances of TitleScreen and ViewRecord and store them in the dictionary
+        for F in (TitleScreen, AdmissionScreen, AboutUs, ViewRecord):
+            page_name = F.__name__
+            frame = F(parent=container, controller=self)
+            self.frames[page_name] = frame
+
+            #Place all frames in the same location; the one on top will be visible
             frame.grid(row=0, column=0, sticky="nsew")
 
         self.show_frame("TitleScreen")
 
-    def show_frame(self, frame):
+    def show_frame(self, page_name):
+        #Bring the frame with the given page name to the front
+        frame = self.frames[page_name]
         frame.tkraise()
 
 
