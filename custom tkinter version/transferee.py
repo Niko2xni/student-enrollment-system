@@ -18,6 +18,7 @@ class TransfereeProgram(ctk.CTkFrame):
 
         degree_choice = ctk.CTkComboBox(self, values=["College of Computer Studies"], width=200, 
                         font=("verdana", 12))
+        degree_choice.set("")
         degree_choice.pack(anchor='nw', padx=100, pady=(10, 10))
 
         program_lbl = ctk.CTkLabel(self, text="College Program", font=("verdana", 20))
@@ -26,6 +27,7 @@ class TransfereeProgram(ctk.CTkFrame):
         program_choice = ctk.CTkComboBox(self, values=["Information Technology", "Computer Science",
                         "Computer Engineering", "Information Systems"], width=200, 
                         font=("verdana", 12))
+        program_choice.set("")
         program_choice.pack(anchor='nw', padx=100, pady=(10, 10))
 
         year_lbl = ctk.CTkLabel(self, text="Year Level", font=("verdana", 20))
@@ -34,10 +36,12 @@ class TransfereeProgram(ctk.CTkFrame):
         year_choice = ctk.CTkComboBox(self, values=["1st Year 2nd Sem", "2nd Year 1st Sem", 
                         "2nd Year 2nd Sem", "3rd Year 1st Sem", "3rd Year 2nd Sem", 
                         "4th Year 1st Sem", "4th Year 2nd Sem"], width=200, font=("verdana", 12))
+        year_choice.set("")
         year_choice.pack(anchor='nw', padx=100, pady=(10, 0))
 
         proceed_btn = ctk.CTkButton(self, text="Proceed", font=("verdana", 16, "bold"),
-                        command=lambda: controller.show_frame("TransfereeProfile"))
+                        command=lambda: controller.proceed("TransfereeProgram", degree_choice, 
+                        program_choice, year_choice))
         proceed_btn.place(x=450, y=410)
 
 
@@ -126,5 +130,5 @@ class TransfereeProfile(ctk.CTkFrame):
         emailInput.place(x=480, y=230)
 
         submit_btn = ctk.CTkButton(self, text="Proceed to payment", font=("verdana", 16, "bold"), 
-                    command=lambda: None)
+                    command=lambda: controller.show_frame("TransfereePayment"))
         submit_btn.place(x=450, y=410)

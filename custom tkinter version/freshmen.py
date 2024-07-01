@@ -1,5 +1,5 @@
 import customtkinter as ctk
-
+            
 
 class FreshmenProgram(ctk.CTkFrame):
     def __init__(self, parent, controller):
@@ -18,6 +18,7 @@ class FreshmenProgram(ctk.CTkFrame):
 
         degree_choice = ctk.CTkComboBox(self, values=["College of Computer Studies"], width=200, 
                         font=("verdana", 12))
+        degree_choice.set("")
         degree_choice.pack(anchor='nw', padx=100, pady=(10, 10))
 
         program_lbl = ctk.CTkLabel(self, text="College Program", font=("verdana", 20))
@@ -26,10 +27,12 @@ class FreshmenProgram(ctk.CTkFrame):
         program_choice = ctk.CTkComboBox(self, values=["Information Technology", "Computer Science",
                             "Computer Engineering", "Information Systems"], width=200, 
                             font=("verdana", 12))
+        program_choice.set("")
         program_choice.pack(anchor='nw', padx=100, pady=(10, 0))
 
         proceed_btn = ctk.CTkButton(self, text="Proceed", font=("verdana", 16, "bold"), 
-                        command=lambda: controller.show_frame("FreshmenProfile"))
+                        command=lambda: controller.proceed("FreshmenProgram", degree_choice, 
+                        program_choice, None))
         proceed_btn.place(x=450, y=410)
 
 
@@ -120,5 +123,5 @@ class FreshmenProfile(ctk.CTkFrame):
         emailInput.place(x=480, y=230)
 
         submit_btn = ctk.CTkButton(self, text="Proceed to payment", font=("verdana", 16, "bold"), 
-                        command=lambda: None)
+                        command=lambda: controller.show_frame("FreshmenPayment"))
         submit_btn.place(x=450, y=410)

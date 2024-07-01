@@ -1,14 +1,14 @@
 import customtkinter as ctk
 import tkinter as tk
 import tkcalendar as tkc
+from tkinter import messagebox
 from title import TitleScreen
 from admission import AdmissionScreen
 from about import AboutUs
 from record import ViewRecord
-from freshmen import FreshmenProgram
-from freshmen import FreshmenProfile
-from transferee import TransfereeProgram
-from transferee import TransfereeProfile
+from freshmen import FreshmenProgram, FreshmenProfile
+from transferee import TransfereeProgram, TransfereeProfile
+from payment import FreshmenPayment, TransfereePayment
 
 
 class MainApplication(ctk.CTk):
@@ -29,7 +29,7 @@ class MainApplication(ctk.CTk):
         self.frames = {}
 
         for F in (TitleScreen, AdmissionScreen, AboutUs, ViewRecord, FreshmenProgram, FreshmenProfile, 
-                  TransfereeProgram, TransfereeProfile):
+                  TransfereeProgram, TransfereeProfile, FreshmenPayment, TransfereePayment):
             page_name = F.__name__
             frame = F(parent=container, controller=self)
             self.frames[page_name] = frame
@@ -57,7 +57,6 @@ class MainApplication(ctk.CTk):
         dob.insert(0, self.cal.get_date())
         self.date_window.destroy()
 
-    # Function for centering the window
     def CenterWindowToDisplay(self, screen: ctk.CTk, width: int, height: int):
         screen_width = screen.winfo_screenwidth()
         screen_height = screen.winfo_screenheight()
@@ -65,6 +64,26 @@ class MainApplication(ctk.CTk):
         y = int((screen_height/2) - (height/2))
 
         return f"{width}x{height}+{x}+{y}"
+    
+    def proceed(self, name, var1, var2, var3):
+        if name == "FreshmenProgram":
+            for entry in [var1] and [var2]:
+                if entry.get() == "":
+                    messagebox.showerror("Error", "Please fill in all the required fields.")
+                    return
+                else:
+                    self.show_frame("FreshmenProfile")
+
+        elif name == "TransfereeProgram":
+            for entry in [var1] and [var2] and [var3]:
+                if entry.get() == "":
+                    messagebox.showerror("Error", "Please fill in all the required fields.")
+                    return
+                else:
+                    self.show_frame("TransfereeProfile")
+
+    def return_home
+
 
 
 if __name__ == "__main__":
