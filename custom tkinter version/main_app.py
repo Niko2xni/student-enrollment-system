@@ -31,7 +31,7 @@ class MainApplication(ctk.CTk):
         for F in (TitleScreen, AdmissionScreen, AboutUs, ViewRecord, FreshmenProgram, FreshmenProfile, 
                   TransfereeProgram, TransfereeProfile, FreshmenPayment, TransfereePayment):
             page_name = F.__name__
-            frame = F(parent=container, controller=self)
+            frame = F(container, self)
             self.frames[page_name] = frame
 
             frame.grid(row=0, column=0, sticky="nsew")
@@ -105,6 +105,22 @@ class MainApplication(ctk.CTk):
 
             else:
                 return
+
+    def input_collection(FreshmenProgram, FreshmenProfile):
+        value = {
+            "degree": FreshmenProgram.degree_choice,
+            "program": FreshmenProgram.program_choice,
+            "gender": FreshmenProfile.genderInput,
+            "fname": FreshmenProfile.FnameInput,
+            "mname": FreshmenProfile.MnameInput,
+            "lname": FreshmenProfile.LnameInput,
+            "address": FreshmenProfile.addressInput,
+            "prevschool": FreshmenProfile.prevschoolInput,
+            "prevgwa": FreshmenProfile.prevgwaInput,
+            "num": FreshmenProfile.numInput,
+            "birth": FreshmenProfile.birthInput,
+            "email": FreshmenProfile.emailInput,
+        }
 
 
 if __name__ == "__main__":

@@ -1,23 +1,6 @@
 import customtkinter as ctk
 
 
-def input_collection(FreshmenProgram, FreshmenProfile):
-    value = {
-        "degree": FreshmenProgram.degree_choice,
-        "program": FreshmenProgram.program_choice,
-        "gender": FreshmenProfile.genderInput,
-        "fname": FreshmenProfile.FnameInput,
-        "mname": FreshmenProfile.MnameInput,
-        "lname": FreshmenProfile.LnameInput,
-        "address": FreshmenProfile.addressInput,
-        "prevschool": FreshmenProfile.prevschoolInput,
-        "prevgwa": FreshmenProfile.prevgwaInput,
-        "num": FreshmenProfile.numInput,
-        "birth": FreshmenProfile.birthInput,
-        "email": FreshmenProfile.emailInput,
-    }
-
-
 class FreshmenProgram(ctk.CTkFrame):
     def __init__(self, parent, controller):
         ctk.CTkFrame.__init__(self, parent)
