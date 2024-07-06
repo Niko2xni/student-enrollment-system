@@ -1,7 +1,7 @@
 import customtkinter as ctk
 
 
-def input_collection(controller):
+def input_collection(FreshmenProgram, FreshmenProfile):
     value = {
         "degree": FreshmenProgram.degree_choice,
         "program": FreshmenProgram.program_choice,
@@ -16,7 +16,6 @@ def input_collection(controller):
         "birth": FreshmenProfile.birthInput,
         "email": FreshmenProfile.emailInput,
     }
-    controller.return_home("FreshmenProgram", value)
 
 
 class FreshmenProgram(ctk.CTkFrame):
@@ -25,7 +24,8 @@ class FreshmenProgram(ctk.CTkFrame):
         self.controller = controller
 
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
-                    command=lambda: input_collection(controller))
+                    command=lambda: controller.return_home("FreshmenProgram", degree_choice, 
+                    program_choice, None))
         back_btn.pack(anchor='nw', padx=20, pady=(20, 0))
 
         header_lbl = ctk.CTkLabel(self, text="Freshmen Application Form", font=("verdana", 25, "bold"))

@@ -82,14 +82,13 @@ class MainApplication(ctk.CTk):
                 else:
                     self.show_frame("TransfereeProfile")
 
-    def return_home(self, name, var1):
+    def return_home(self, name, var1, var2, var3):
         ask = messagebox.askquestion('Return to Admission Screen', 'Do you really want to go back? Your inputted data will be erased.')
         if name == "FreshmenProgram":
             if ask == "yes":
-                for entry in var1:
+                for entry in [var1, var2]:
                     if entry.get() != "":
-                        entry.delete(0, tk.END)
-
+                        entry.set("")
 
                 self.show_frame("AdmissionScreen")
 
@@ -98,7 +97,9 @@ class MainApplication(ctk.CTk):
             
         elif name == "TransfereeProgram":
             if ask == "yes":
-
+                for entry in [var1, var2, var3]:
+                    if entry.get() != "":
+                        entry.set("")
 
                 self.show_frame("AdmissionScreen")
 
