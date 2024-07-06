@@ -4,7 +4,6 @@ import customtkinter as ctk
 class AdmissionScreen(ctk.CTkFrame):
     def __init__(self, parent, controller):
         ctk.CTkFrame.__init__(self, parent)
-        self.controller = controller
 
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
                     command=lambda: controller.show_frame("TitleScreen"))
