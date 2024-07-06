@@ -7,7 +7,8 @@ class TransfereeProgram(ctk.CTkFrame):
         self.controller = controller
 
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
-                    command=lambda: controller.show_frame("AdmissionScreen"))
+                    command=lambda: controller.return_home("TransfereeProgram", degree_choice, 
+                    program_choice, year_choice))
         back_btn.pack(anchor='nw', padx=20, pady=(20, 0))
 
         header_lbl = ctk.CTkLabel(self, text="Transferee Application Form", font=("verdana", 25, "bold"))
