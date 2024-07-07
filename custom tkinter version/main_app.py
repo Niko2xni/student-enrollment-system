@@ -11,6 +11,7 @@ from transferee import TransfereeProgram, TransfereeProfile
 from payment import FreshmenPayment, TransfereePayment
 
 
+
 class MainApplication(ctk.CTk):
     def __init__(self):
         ctk.CTk.__init__(self)
@@ -21,17 +22,17 @@ class MainApplication(ctk.CTk):
         self.geometry(self.CenterWindowToDisplay(self, 700, 500))
         self.resizable(False, False)
 
-        container = ctk.CTkFrame(self)
-        container.pack(fill="both", expand=True)
-        container.rowconfigure(0, weight=1)
-        container.columnconfigure(0, weight=1)
+        self.container = ctk.CTkFrame(self)
+        self.container.pack(fill="both", expand=True)
+        self.container.rowconfigure(0, weight=1)
+        self.container.columnconfigure(0, weight=1)
 
         self.frames = {}
 
         for F in (TitleScreen, AdmissionScreen, AboutUs, ViewRecord, FreshmenProgram, FreshmenProfile, 
                   TransfereeProgram, TransfereeProfile, FreshmenPayment, TransfereePayment):
             page_name = F.__name__
-            frame = F(container, self)
+            frame = F(self.container, self)
             self.frames[page_name] = frame
 
             frame.grid(row=0, column=0, sticky="nsew")
@@ -49,11 +50,12 @@ class MainApplication(ctk.CTk):
         self.date_window.geometry(self.CenterWindowToDisplay(self, 250, 220))
         self.cal = tkc.Calendar(self.date_window, selectmode="day", date_pattern="mm/dd/y")
         self.cal.place(x=0, y=0)
-        select_btn = ctk.CTkButton(self.date_window, text="Select", command=self.grab_date)
+        select_btn = ctk.CTkButton(self.date_window, text="Select", command=lambda: 
+                        self.grab_date(event))
         select_btn.place(x=55, y=190)
 
     def grab_date(self, dob):
-        dob.delete(0, tk.END)
+        dob.delete(0, ctk.END)
         dob.insert(0, self.cal.get_date())
         self.date_window.destroy()
 
@@ -65,30 +67,24 @@ class MainApplication(ctk.CTk):
 
         return f"{width}x{height}+{x}+{y}"
     
-    def proceed(self, name, var1, var2, var3):
-        if name == "FreshmenProgram":
-            for entry in [var1] and [var2]:
-                if entry.get() == "":
-                    messagebox.showerror("Error", "Please fill in all the required fields.")
-                    return
-                else:
-                    self.show_frame("FreshmenProfile")
+    def return_home(self, name):
+        fprog = self.frames["FreshmenProgram"]
+        fprof = self.frames["FreshmenProfile"]
+        tprog = self.frames["TransfereeProgram"]
+        tprof = self.frames["TransfereeProfile"]
 
-        elif name == "TransfereeProgram":
-            for entry in [var1] and [var2] and [var3]:
-                if entry.get() == "":
-                    messagebox.showerror("Error", "Please fill in all the required fields.")
-                    return
-                else:
-                    self.show_frame("TransfereeProfile")
-
-    def return_home(self, name, var1, var2, var3):
         ask = messagebox.askquestion('Return to Admission Screen', 'Do you really want to go back? Your inputted data will be erased.')
         if name == "FreshmenProgram":
             if ask == "yes":
-                for entry in [var1, var2]:
+                for entry in [fprog.degreeValue, fprog.programValue, fprof.genderValue]:
                     if entry.get() != "":
                         entry.set("")
+
+                for entry in [fprof.FnameInput, fprof.MnameInput, fprof.LnameInput, fprof.addressInput, 
+                              fprof.prevschoolInput, fprof.prevgwaInput, fprof.numInput, 
+                              fprof.birthInput, fprof.emailInput]:
+                    if entry.get() != "":
+                        entry.delete(0, ctk.END)
 
                 self.show_frame("AdmissionScreen")
 
@@ -97,30 +93,41 @@ class MainApplication(ctk.CTk):
             
         elif name == "TransfereeProgram":
             if ask == "yes":
-                for entry in [var1, var2, var3]:
+                for entry in [tprog.degreeValue, tprog.programValue, tprog.yearValue, 
+                            tprof.genderValue]:
                     if entry.get() != "":
                         entry.set("")
+
+                for entry in [tprof.FnameInput, tprof.MnameInput, tprof.LnameInput, tprof.addressInput, 
+                              tprof.prevschoolInput, tprof.prevgwaInput, tprof.numInput, 
+                              tprof.birthInput, tprof.emailInput]:
+                    if entry.get() != "":
+                        entry.delete(0, ctk.END)
 
                 self.show_frame("AdmissionScreen")
 
             else:
                 return
+            
+    def proceed_to_profile(self, name):
+        fprog = self.frames["FreshmenProgram"]
+        tprog = self.frames["TransfereeProgram"]
 
-    def input_collection(FreshmenProgram, FreshmenProfile):
-        value = {
-            "degree": FreshmenProgram.degree_choice,
-            "program": FreshmenProgram.program_choice,
-            "gender": FreshmenProfile.genderInput,
-            "fname": FreshmenProfile.FnameInput,
-            "mname": FreshmenProfile.MnameInput,
-            "lname": FreshmenProfile.LnameInput,
-            "address": FreshmenProfile.addressInput,
-            "prevschool": FreshmenProfile.prevschoolInput,
-            "prevgwa": FreshmenProfile.prevgwaInput,
-            "num": FreshmenProfile.numInput,
-            "birth": FreshmenProfile.birthInput,
-            "email": FreshmenProfile.emailInput,
-        }
+        if name == "FreshmenProgram":
+            for entry in [fprog.degreeValue] and [fprog.programValue]:
+                if entry.get() == "":
+                    messagebox.showerror("Error", "Please fill in all the required fields.")
+                    return
+                else:
+                    self.show_frame("FreshmenProfile")
+
+        elif name == "TransfereeProgram":
+            for entry in [tprog.degreeValue] and [tprog.programValue] and [tprog.yearValue]:
+                if entry.get() == "":
+                    messagebox.showerror("Error", "Please fill in all the required fields.")
+                    return
+                else:
+                    self.show_frame("TransfereeProfile")
 
 
 if __name__ == "__main__":

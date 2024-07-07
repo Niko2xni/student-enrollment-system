@@ -1,13 +1,16 @@
 import customtkinter as ctk
+from tkinter import messagebox
 
 
 class FreshmenProgram(ctk.CTkFrame):
     def __init__(self, parent, controller):
         ctk.CTkFrame.__init__(self, parent)
 
+        self.degreeValue = ctk.StringVar()
+        self.programValue = ctk.StringVar()
+
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
-                    command=lambda: controller.return_home("FreshmenProgram", degree_choice, 
-                    program_choice, None))
+                    command=lambda: controller.return_home("FreshmenProgram"))
         back_btn.pack(anchor='nw', padx=20, pady=(20, 0))
 
         header_lbl = ctk.CTkLabel(self, text="Freshmen Application Form", font=("verdana", 25, "bold"))
@@ -17,7 +20,7 @@ class FreshmenProgram(ctk.CTkFrame):
         department_lbl.pack(anchor='nw', padx=60, pady=(10, 10))
 
         degree_choice = ctk.CTkComboBox(self, values=["College of Computer Studies"], width=200, 
-                        font=("verdana", 12))
+                        font=("verdana", 12), variable=self.degreeValue)
         degree_choice.set("")
         degree_choice.pack(anchor='nw', padx=100, pady=(10, 10))
 
@@ -26,13 +29,12 @@ class FreshmenProgram(ctk.CTkFrame):
 
         program_choice = ctk.CTkComboBox(self, values=["Information Technology", "Computer Science",
                             "Computer Engineering", "Information Systems"], width=200, 
-                            font=("verdana", 12))
+                            font=("verdana", 12), variable=self.programValue)
         program_choice.set("")
         program_choice.pack(anchor='nw', padx=100, pady=(10, 0))
 
         proceed_btn = ctk.CTkButton(self, text="Proceed", font=("verdana", 16, "bold"), 
-                        command=lambda: controller.proceed("FreshmenProgram", degree_choice, 
-                        program_choice, None))
+                        command=lambda: controller.proceed_to_profile("FreshmenProgram"))
         proceed_btn.place(x=450, y=410)
 
 
@@ -80,46 +82,49 @@ class FreshmenProfile(ctk.CTkFrame):
         email_lbl = ctk.CTkLabel(self, text="Email", font=("verdana", 16))
         email_lbl.place(x=350, y=230)
 
-        FnameValue = ctk.StringVar()
-        MnameValue = ctk.StringVar()
-        LnameValue = ctk.StringVar()
-        addressValue = ctk.StringVar()
-        prevschoolValue = ctk.StringVar()
-        prevgwaValue = ctk.IntVar()
-        numValue = ctk.IntVar()
-        emailValue = ctk.StringVar()
+        self.FnameValue = ctk.StringVar()
+        self.MnameValue = ctk.StringVar()
+        self.LnameValue = ctk.StringVar()
+        self.addressValue = ctk.StringVar()
+        self.prevschoolValue = ctk.StringVar()
+        self.prevgwaValue = ctk.StringVar()
+        self.numValue = ctk.StringVar()
+        self.birthValue = ctk.StringVar()
+        self.genderValue = ctk.StringVar()
+        self.emailValue = ctk.StringVar()
 
-        FnameInput = ctk.CTkEntry(self, textvariable=FnameValue)
-        FnameInput.place(x=190, y=130)
+        self.FnameInput = ctk.CTkEntry(self, textvariable=self.FnameValue)
+        self.FnameInput.place(x=190, y=130)
 
-        MnameInput = ctk.CTkEntry(self, textvariable=MnameValue)
-        MnameInput.place(x=190, y=180)
+        self.MnameInput = ctk.CTkEntry(self, textvariable=self.MnameValue)
+        self.MnameInput.place(x=190, y=180)
 
-        LnameInput = ctk.CTkEntry(self, textvariable=LnameValue)
-        LnameInput.place(x=190, y=230)
+        self.LnameInput = ctk.CTkEntry(self, textvariable=self.LnameValue)
+        self.LnameInput.place(x=190, y=230)
 
-        addressInput = ctk.CTkEntry(self, textvariable=addressValue)
-        addressInput.place(x=190, y=330)
+        self.addressInput = ctk.CTkEntry(self, textvariable=self.addressValue)
+        self.addressInput.place(x=190, y=330)
 
-        prevschoolInput = ctk.CTkEntry(self, textvariable=prevschoolValue)
-        prevschoolInput.place(x=190, y=380)
+        self.prevschoolInput = ctk.CTkEntry(self, textvariable=self.prevschoolValue)
+        self.prevschoolInput.place(x=190, y=380)
 
-        prevgwaInput = ctk.CTkEntry(self, textvariable=prevgwaValue)
-        prevgwaInput.place(x=190, y=430)
+        self.prevgwaInput = ctk.CTkEntry(self, textvariable=self.prevgwaValue)
+        self.prevgwaInput.place(x=190, y=430)
 
-        numInput = ctk.CTkEntry(self, textvariable=numValue)
-        numInput.place(x=480, y=130)
+        self.numInput = ctk.CTkEntry(self, textvariable=self.numValue)
+        self.numInput.place(x=480, y=130)
 
-        birthInput = ctk.CTkEntry(self)
-        birthInput.place(x=480, y=180)
-        birthInput.insert(0, "mm/dd/yyyy")
-        birthInput.bind("<1>", lambda event: controller.select_date(birthInput))
+        self.birthInput = ctk.CTkEntry(self, textvariable=self.birthValue)
+        self.birthInput.place(x=480, y=180)
+        self.birthInput.insert(0, "mm/dd/yyyy")
+        self.birthInput.bind("<1>", lambda event: controller.select_date(self.birthInput))
 
-        genderInput = ctk.CTkComboBox(self, values=["Female", "Male"], width=140, font=("verdana", 12))
+        genderInput = ctk.CTkComboBox(self, values=["Female", "Male"], width=140, font=("verdana", 12), 
+                            variable=self.genderValue)
         genderInput.place(x=190, y=280)
 
-        emailInput = ctk.CTkEntry(self, textvariable=emailValue)
-        emailInput.place(x=480, y=230)
+        self.emailInput = ctk.CTkEntry(self, textvariable=self.emailValue)
+        self.emailInput.place(x=480, y=230)
 
         submit_btn = ctk.CTkButton(self, text="Proceed to payment", font=("verdana", 16, "bold"), 
                         command=lambda: controller.show_frame("FreshmenPayment"))
