@@ -1,4 +1,5 @@
 import customtkinter as ctk
+import re
 import tkinter as tk
 import tkcalendar as tkc
 from tkinter import messagebox
@@ -128,6 +129,120 @@ class MainApplication(ctk.CTk):
                     return
                 else:
                     self.show_frame("TransfereeProfile")
+
+    def proceed_to_payment(self, name):
+        fprof = self.frames["FreshmenProfile"]
+        tprof = self.frames["TransfereeProfile"]
+        email_pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
+
+        if name == "FreshmenProfile":
+            for entry in [fprof.FnameInput, fprof.MnameInput, fprof.LnameInput, fprof.addressInput, 
+                              fprof.prevschoolInput, fprof.prevgwaInput, fprof.numInput, 
+                              fprof.birthInput, fprof.emailInput]:
+                if entry.get() == "":
+                    messagebox.showerror("Error", "Please fill in all the required fields.")
+                    return
+                
+            if fprof.genderValue == "":
+                messagebox.showerror("Error", "Please fill in all the required fields.")
+                return
+            
+            self.first = fprof.FnameValue.get()
+            self.middle = fprof.MnameValue.get()
+            self.last = fprof.LnameValue.get()
+            self.address = fprof.addressValue.get()
+            self.prevschool = fprof.prevschoolValue.get()
+            self.prevgwa = fprof.prevgwaValue.get()
+            self.contact = fprof.numValue.get()
+            self.bday = fprof.birthValue.get()
+            self.gender = fprof.genderValue.get()
+            self.email = fprof.emailValue.get()
+
+            try:
+                float(self.prevgwa)
+                prevgwa = float(self.prevgwa)
+                if prevgwa > 100:
+                    messagebox.showerror("Error", "General Weighted Average must not exceed 100.")
+                    return
+                elif prevgwa < 0:
+                    messagebox.showerror("Error", "General Weighted Average cannot be below 0.")
+                    return
+            except ValueError:
+                messagebox.showerror("Error", "Invalid General Weighted Average. Only enter numbers.")
+                return
+            
+            try:
+                int(self.contact)
+                contact = len(self.contact)
+                if contact != 11:
+                    messagebox.showerror("Error", "Contact number must be 11-digits")
+                    return
+            except ValueError:
+                messagebox.showerror("Error", "Invalid Contact Number. Only enter numbers.")
+                return
+            
+            if (re.fullmatch(email_pattern, self.email)):
+                pass
+            else:
+                messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
+                return
+            
+            self.show_frame("FreshmenPayment")
+
+            
+        if name == "TransfereeProfile":
+            for entry in [tprof.FnameInput, tprof.MnameInput, tprof.LnameInput, tprof.addressInput, 
+                              tprof.prevschoolInput, tprof.prevgwaInput, tprof.numInput, 
+                              tprof.birthInput, tprof.emailInput]:
+                if entry.get() == "":
+                    messagebox.showerror("Error", "Please fill in all the required fields.")
+                    return
+                
+            if tprof.genderValue == "":
+                messagebox.showerror("Error", "Please fill in all the required fields.")
+                return
+            
+            self.first = tprof.FnameValue.get()
+            self.middle = tprof.MnameValue.get()
+            self.last = tprof.LnameValue.get()
+            self.address = tprof.addressValue.get()
+            self.prevschool = tprof.prevschoolValue.get()
+            self.prevgwa = tprof.prevgwaValue.get()
+            self.contact = tprof.numValue.get()
+            self.bday = tprof.birthValue.get()
+            self.gender = tprof.genderValue.get()
+            self.email = tprof.emailValue.get()
+
+            try:
+                float(self.prevgwa)
+                prevgwa = float(self.prevgwa)
+                if prevgwa > 100:
+                    messagebox.showerror("Error", "General Weighted Average must not exceed 100.")
+                    return
+                elif prevgwa < 0:
+                    messagebox.showerror("Error", "General Weighted Average cannot be below 0.")
+                    return
+            except ValueError:
+                messagebox.showerror("Error", "Invalid General Weighted Average. Only enter numbers.")
+                return
+            
+            try:
+                int(self.contact)
+                contact = len(self.contact)
+                if contact != 11:
+                    messagebox.showerror("Error", "Contact number must be 11-digits")
+                    return
+            except ValueError:
+                messagebox.showerror("Error", "Invalid Contact Number. Only enter numbers.")
+                return
+            
+            if (re.fullmatch(email_pattern, self.email)):
+                pass
+            else:
+                messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
+                return
+
+            self.show_frame("TransfereePayment")
 
 
 if __name__ == "__main__":

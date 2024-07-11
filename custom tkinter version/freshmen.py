@@ -127,5 +127,5 @@ class FreshmenProfile(ctk.CTkFrame):
         self.emailInput.place(x=480, y=230)
 
         submit_btn = ctk.CTkButton(self, text="Proceed to payment", font=("verdana", 16, "bold"), 
-                        command=lambda: controller.show_frame("FreshmenPayment"))
+                        command=lambda: controller.proceed_to_payment("FreshmenProfile"))
         submit_btn.place(x=450, y=410)
