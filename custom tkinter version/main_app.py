@@ -2,6 +2,7 @@ import customtkinter as ctk
 import re
 import tkinter as tk
 import tkcalendar as tkc
+import sqlite3
 from tkinter import messagebox
 from title import TitleScreen
 from admission import AdmissionScreen
@@ -10,7 +11,6 @@ from record import ViewRecord
 from freshmen import FreshmenProgram, FreshmenProfile
 from transferee import TransfereeProgram, TransfereeProfile
 from payment import FreshmenPayment, TransfereePayment
-
 
 
 class MainApplication(ctk.CTk):
@@ -41,10 +41,19 @@ class MainApplication(ctk.CTk):
         self.show_frame("TitleScreen")
 
         
+    def CenterWindowToDisplay(self, screen: ctk.CTk, width: int, height: int):
+        screen_width = screen.winfo_screenwidth()
+        screen_height = screen.winfo_screenheight()
+        x = int((screen_width/2) - (width/2))
+        y = int((screen_height/2) - (height/2))
+
+        return f"{width}x{height}+{x}+{y}"
+    
 
     def show_frame(self, page_name):
         frame = self.frames[page_name]
         frame.tkraise()
+
 
     def select_date(self, event):
         self.date_window = ctk.CTkToplevel(self)
@@ -57,61 +66,53 @@ class MainApplication(ctk.CTk):
                         self.grab_date(event))
         select_btn.place(x=55, y=190)
 
+
     def grab_date(self, dob):
         dob.delete(0, ctk.END)
         dob.insert(0, self.cal.get_date())
         self.date_window.destroy()
 
-    def CenterWindowToDisplay(self, screen: ctk.CTk, width: int, height: int):
-        screen_width = screen.winfo_screenwidth()
-        screen_height = screen.winfo_screenheight()
-        x = int((screen_width/2) - (width/2))
-        y = int((screen_height/2) - (height/2))
 
-        return f"{width}x{height}+{x}+{y}"
-    
-    def return_home(self, name):
+    def clearEntries(self, name):
         fprog = self.frames["FreshmenProgram"]
         fprof = self.frames["FreshmenProfile"]
         tprog = self.frames["TransfereeProgram"]
         tprof = self.frames["TransfereeProfile"]
 
-        ask = messagebox.askquestion('Return to Admission Screen', 'Do you really want to go back? Your inputted data will be erased.')
         if name == "FreshmenProgram":
-            if ask == "yes":
-                for entry in [fprog.degreeValue, fprog.programValue, fprof.genderValue]:
-                    if entry.get() != "":
-                        entry.set("")
+            for entry in [fprog.degreeValue, fprog.programValue, fprof.genderValue]:
+                if entry.get() != "":
+                    entry.set("")
 
-                for entry in [fprof.FnameInput, fprof.MnameInput, fprof.LnameInput, fprof.addressInput, 
-                              fprof.prevschoolInput, fprof.prevgwaInput, fprof.numInput, 
-                              fprof.birthInput, fprof.emailInput]:
-                    if entry.get() != "":
-                        entry.delete(0, ctk.END)
-
-                self.show_frame("AdmissionScreen")
-
-            else:
-                return
+            for entry in [fprof.FnameInput, fprof.MnameInput, fprof.LnameInput, fprof.addressInput, 
+                            fprof.prevschoolInput, fprof.prevgwaInput, fprof.numInput, 
+                            fprof.birthInput, fprof.emailInput]:
+                if entry.get() != "":
+                    entry.delete(0, ctk.END)
             
+
         elif name == "TransfereeProgram":
-            if ask == "yes":
-                for entry in [tprog.degreeValue, tprog.programValue, tprog.yearValue, 
-                            tprof.genderValue]:
-                    if entry.get() != "":
-                        entry.set("")
+            for entry in [tprog.degreeValue, tprog.programValue, tprog.yearValue, 
+                        tprof.genderValue]:
+                if entry.get() != "":
+                    entry.set("")
 
-                for entry in [tprof.FnameInput, tprof.MnameInput, tprof.LnameInput, tprof.addressInput, 
-                              tprof.prevschoolInput, tprof.prevgwaInput, tprof.numInput, 
-                              tprof.birthInput, tprof.emailInput]:
-                    if entry.get() != "":
-                        entry.delete(0, ctk.END)
+            for entry in [tprof.FnameInput, tprof.MnameInput, tprof.LnameInput, tprof.addressInput, 
+                            tprof.prevschoolInput, tprof.prevgwaInput, tprof.numInput, 
+                            tprof.birthInput, tprof.emailInput]:
+                if entry.get() != "":
+                    entry.delete(0, ctk.END)
 
-                self.show_frame("AdmissionScreen")
-
-            else:
-                return
+    
+    def return_home(self, name):
+        ask = messagebox.askquestion('Return to Admission Screen', "Do you really want to go back? Your inputted data will be erased.")
+        if ask == "yes":
+            self.clearEntries(name)
+            self.show_frame("AdmissionScreen")
+        else:
+            return
             
+
     def proceed_to_profile(self, name):
         fprog = self.frames["FreshmenProgram"]
         tprog = self.frames["TransfereeProgram"]
@@ -124,6 +125,7 @@ class MainApplication(ctk.CTk):
                 else:
                     self.show_frame("FreshmenProfile")
 
+
         elif name == "TransfereeProgram":
             for entry in [tprog.degreeValue] and [tprog.programValue] and [tprog.yearValue]:
                 if entry.get() == "":
@@ -131,6 +133,7 @@ class MainApplication(ctk.CTk):
                     return
                 else:
                     self.show_frame("TransfereeProfile")
+
 
     def proceed_to_payment(self, name):
         fprof = self.frames["FreshmenProfile"]
@@ -189,7 +192,8 @@ class MainApplication(ctk.CTk):
                 messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
                 return
             
-            self.show_frame("FreshmenPayment")
+            messagebox.showinfo("Registration Success", "Thank you for registering. You may now proceed to payment.")
+            self.show_frame("TitleScreen")
 
             
         if name == "TransfereeProfile":
@@ -244,9 +248,41 @@ class MainApplication(ctk.CTk):
                 messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
                 return
 
-            self.show_frame("TransfereePayment")
+            messagebox.showinfo("Registration Success", "Thank you for registering. You may now proceed to payment.")
+            self.show_frame("TitleScreen")
+
+
+    def recordInformation():
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+        cursor.execute("""INSERT INTO StudentProfile VALUES (
+                       :fname, :mname, :lname, :address, :school, :gwa, :)""")
+
+
+def connectToDatabase():
+        conn = sqlite3.connect("database.db")
+        cursor = conn.cursor()
+        cursor.execute("""CREATE TABLE IF NOT EXISTS StudentProfile(
+                       ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                       FirstName TEXT,
+                       MiddleName TEXT,
+                       LastName TEXT,
+                       Address TEXT,
+                       PreviousSchool TEXT,
+                       PreviousGWA REAL,
+                       ContactNumber INTEGER,
+                       Birthday TEXT,
+                       Gender TEXT,
+                       Email TEXT)""")
+        cursor.execute("""CREATE TABLE IF NOT EXISTS StudentProgram(
+                       Degree TEXT,
+                       Program TEXT)""")
+        conn.commit()
+        conn.close
 
 
 if __name__ == "__main__":
+    connectToDatabase()
     app = MainApplication()
     app.mainloop()
+    
