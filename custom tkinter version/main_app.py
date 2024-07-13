@@ -40,6 +40,8 @@ class MainApplication(ctk.CTk):
 
         self.show_frame("TitleScreen")
 
+        
+
     def show_frame(self, page_name):
         frame = self.frames[page_name]
         frame.tkraise()
