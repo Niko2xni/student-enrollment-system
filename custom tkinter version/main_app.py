@@ -77,11 +77,11 @@ class MainApplication(ctk.CTk):
         prog = None
         prof = None
 
-        if name == "FreshmenProgram":
+        if name == "Freshmen":
             prog = self.frames["FreshmenProgram"]
             prof = self.frames["FreshmenProfile"]
 
-        elif name == "TransfereeProgram":
+        elif name == "Transferee":
             prog = self.frames["TransfereeProgram"]
             prof = self.frames["TransfereeProfile"]
 
@@ -99,7 +99,10 @@ class MainApplication(ctk.CTk):
     def return_home(self, name):
         ask = messagebox.askquestion('Return to Admission Screen', "Do you really want to go back? Your inputted data will be erased.")
         if ask == "yes":
-            self.clearEntries(name)
+            if name == "Freshmen":
+                self.clearEntries("Freshmen")
+            elif name == "Transferee":
+                self.clearEntries("Transferee")
             self.show_frame("AdmissionScreen")
         else:
             return
@@ -108,10 +111,10 @@ class MainApplication(ctk.CTk):
     def proceed_to_profile(self, name):
         prog = None
 
-        if name == "FreshmenProgram":
+        if name == "Freshmen":
             prog = self.frames["FreshmenProgram"]
 
-        elif name == "TransfereeProgram":
+        elif name == "Transferee":
             prog = self.frames["TransfereeProgram"]
 
         for entry in [prog.degreeValue] and [prog.programValue] and [prog.yearValue]:
@@ -126,10 +129,10 @@ class MainApplication(ctk.CTk):
         prof = None
         email_pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
 
-        if name == "FreshmenProfile":
+        if name == "Freshmen":
             prof = self.frames["FreshmenProfile"]
             
-        elif name == "TransfereeProfile":
+        elif name == "Transferee":
             prof = self.frames["TransfereeProfile"]
 
         for entry in [prof.FnameInput, prof.MnameInput, prof.LnameInput, prof.addressInput, 
@@ -143,15 +146,8 @@ class MainApplication(ctk.CTk):
             messagebox.showerror("Error", "Please fill in all the required fields.")
             return
             
-        first = prof.FnameValue.get()
-        middle = prof.MnameValue.get()
-        last = prof.LnameValue.get()
-        address = prof.addressValue.get()
-        prevschool = prof.prevschoolValue.get()
         prevgwa = prof.prevgwaValue.get()
         contact = prof.numValue.get()
-        bday = prof.birthValue.get()
-        gender = prof.genderValue.get()
         email = prof.emailValue.get()
 
         try:
@@ -184,6 +180,12 @@ class MainApplication(ctk.CTk):
             return
             
         self.recordInformation(name)
+
+        if name == "Freshmen":
+            self.clearEntries("Freshmen")
+        elif name == "Transferee":
+            self.clearEntries("Transferee")
+
         messagebox.showinfo("Registration Success", "Thank you for registering. You may now proceed to payment.")
         self.show_frame("TitleScreen")
 
@@ -197,10 +199,10 @@ class MainApplication(ctk.CTk):
         prog = None
         prof = None
 
-        if name == "FreshmenProfile":
+        if name == "Freshmen":
             prog = fprog
             prof = fprof
-        elif name == "TransfereeProfile":
+        elif name == "Transferee":
             prog = tprog
             prof = tprof
 

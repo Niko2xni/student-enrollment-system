@@ -9,7 +9,7 @@ class FreshmenProgram(ctk.CTkFrame):
         self.yearValue = ctk.StringVar()
 
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
-                    command=lambda: controller.return_home("FreshmenProgram"))
+                    command=lambda: controller.return_home("Freshmen"))
         back_btn.pack(anchor='nw', padx=20, pady=(20, 0))
 
         header_lbl = ctk.CTkLabel(self, text="Freshmen Application Form", font=("verdana", 25, "bold"))
@@ -41,7 +41,7 @@ class FreshmenProgram(ctk.CTkFrame):
         year_choice.pack(anchor='nw', padx=100, pady=(10, 0))
 
         proceed_btn = ctk.CTkButton(self, text="Proceed", font=("verdana", 16, "bold"), 
-                        command=lambda: controller.proceed_to_profile("FreshmenProgram"))
+                        command=lambda: controller.proceed_to_profile("Freshmen"))
         proceed_btn.place(x=450, y=410)
 
 
@@ -134,5 +134,5 @@ class FreshmenProfile(ctk.CTkFrame):
         self.emailInput.place(x=480, y=230)
 
         submit_btn = ctk.CTkButton(self, text="Proceed to payment", font=("verdana", 16, "bold"), 
-                        command=lambda: controller.proceed_to_payment("FreshmenProfile"))
+                        command=lambda: controller.proceed_to_payment("Freshmen"))
         submit_btn.place(x=450, y=410)

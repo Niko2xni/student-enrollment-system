@@ -9,7 +9,7 @@ class TransfereeProgram(ctk.CTkFrame):
         self.yearValue = ctk.StringVar()
 
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
-                    command=lambda: controller.return_home("TransfereeProgram"))
+                    command=lambda: controller.return_home("Transferee"))
         back_btn.pack(anchor='nw', padx=20, pady=(20, 0))
 
         header_lbl = ctk.CTkLabel(self, text="Transferee Application Form", font=("verdana", 25, "bold"))
@@ -43,7 +43,7 @@ class TransfereeProgram(ctk.CTkFrame):
         year_choice.pack(anchor='nw', padx=100, pady=(10, 0))
 
         proceed_btn = ctk.CTkButton(self, text="Proceed", font=("verdana", 16, "bold"),
-                        command=lambda: controller.proceed_to_profile("TransfereeProgram"))
+                        command=lambda: controller.proceed_to_profile("Transferee"))
         proceed_btn.place(x=450, y=410)
 
 
@@ -136,5 +136,5 @@ class TransfereeProfile(ctk.CTkFrame):
         self.emailInput.place(x=480, y=230)
 
         submit_btn = ctk.CTkButton(self, text="Proceed to payment", font=("verdana", 16, "bold"), 
-                    command=lambda: controller.proceed_to_payment("TransfereeProfile"))
+                    command=lambda: controller.proceed_to_payment("Transferee"))
         submit_btn.place(x=450, y=410)
