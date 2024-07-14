@@ -74,32 +74,24 @@ class MainApplication(ctk.CTk):
 
 
     def clearEntries(self, name):
-        fprog = self.frames["FreshmenProgram"]
-        fprof = self.frames["FreshmenProfile"]
-        tprog = self.frames["TransfereeProgram"]
-        tprof = self.frames["TransfereeProfile"]
+        prog = None
+        prof = None
 
         if name == "FreshmenProgram":
-            for entry in [fprog.degreeValue, fprog.programValue, fprof.genderValue]:
-                if entry.get() != "":
-                    entry.set("")
-
-            for entry in [fprof.FnameInput, fprof.MnameInput, fprof.LnameInput, fprof.addressInput, 
-                            fprof.prevschoolInput, fprof.prevgwaInput, fprof.numInput, 
-                            fprof.birthInput, fprof.emailInput]:
-                if entry.get() != "":
-                    entry.delete(0, ctk.END)
-            
+            prog = self.frames["FreshmenProgram"]
+            prof = self.frames["FreshmenProfile"]
 
         elif name == "TransfereeProgram":
-            for entry in [tprog.degreeValue, tprog.programValue, tprog.yearValue, 
-                        tprof.genderValue]:
+            prog = self.frames["TransfereeProgram"]
+            prof = self.frames["TransfereeProfile"]
+
+        for entry in [prog.degreeValue, prog.programValue, prog.yearValue, prof.genderValue]:
                 if entry.get() != "":
                     entry.set("")
 
-            for entry in [tprof.FnameInput, tprof.MnameInput, tprof.LnameInput, tprof.addressInput, 
-                            tprof.prevschoolInput, tprof.prevgwaInput, tprof.numInput, 
-                            tprof.birthInput, tprof.emailInput]:
+        for entry in [prof.FnameInput, prof.MnameInput, prof.LnameInput, prof.addressInput, 
+                        prof.prevschoolInput, prof.prevgwaInput, prof.numInput, 
+                        prof.birthInput, prof.emailInput]:
                 if entry.get() != "":
                     entry.delete(0, ctk.END)
 
@@ -114,20 +106,15 @@ class MainApplication(ctk.CTk):
             
 
     def proceed_to_profile(self, name):
-        fprog = self.frames["FreshmenProgram"]
-        tprog = self.frames["TransfereeProgram"]
+        prog = None
 
         if name == "FreshmenProgram":
-            for entry in [fprog.degreeValue] and [fprog.programValue]:
-                if entry.get() == "":
-                    messagebox.showerror("Error", "Please fill in all the required fields.")
-                    return
-                else:
-                    self.show_frame("FreshmenProfile")
-
+            prog = self.frames["FreshmenProgram"]
 
         elif name == "TransfereeProgram":
-            for entry in [tprog.degreeValue] and [tprog.programValue] and [tprog.yearValue]:
+            prog = self.frames["TransfereeProgram"]
+
+        for entry in [prog.degreeValue] and [prog.programValue] and [prog.yearValue]:
                 if entry.get() == "":
                     messagebox.showerror("Error", "Please fill in all the required fields.")
                     return
@@ -136,127 +123,122 @@ class MainApplication(ctk.CTk):
 
 
     def proceed_to_payment(self, name):
-        fprof = self.frames["FreshmenProfile"]
-        tprof = self.frames["TransfereeProfile"]
+        prof = None
         email_pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
 
         if name == "FreshmenProfile":
-            for entry in [fprof.FnameInput, fprof.MnameInput, fprof.LnameInput, fprof.addressInput, 
-                              fprof.prevschoolInput, fprof.prevgwaInput, fprof.numInput, 
-                              fprof.birthInput, fprof.emailInput]:
-                if entry.get() == "":
-                    messagebox.showerror("Error", "Please fill in all the required fields.")
-                    return
-                
-            if fprof.genderValue == "":
+            prof = self.frames["FreshmenProfile"]
+            
+        elif name == "TransfereeProfile":
+            prof = self.frames["TransfereeProfile"]
+
+        for entry in [prof.FnameInput, prof.MnameInput, prof.LnameInput, prof.addressInput, 
+                        prof.prevschoolInput, prof.prevgwaInput, prof.numInput, 
+                        prof.birthInput, prof.emailInput]:
+            if entry.get() == "":
                 messagebox.showerror("Error", "Please fill in all the required fields.")
                 return
-            
-            self.first = fprof.FnameValue.get()
-            self.middle = fprof.MnameValue.get()
-            self.last = fprof.LnameValue.get()
-            self.address = fprof.addressValue.get()
-            self.prevschool = fprof.prevschoolValue.get()
-            self.prevgwa = fprof.prevgwaValue.get()
-            self.contact = fprof.numValue.get()
-            self.bday = fprof.birthValue.get()
-            self.gender = fprof.genderValue.get()
-            self.email = fprof.emailValue.get()
-
-            try:
-                float(self.prevgwa)
-                prevgwa = float(self.prevgwa)
-                if prevgwa > 100:
-                    messagebox.showerror("Error", "General Weighted Average must not exceed 100.")
-                    return
-                elif prevgwa < 0:
-                    messagebox.showerror("Error", "General Weighted Average cannot be below 0.")
-                    return
-            except ValueError:
-                messagebox.showerror("Error", "Invalid General Weighted Average. Only enter numbers.")
-                return
-            
-            try:
-                int(self.contact)
-                contact = len(self.contact)
-                if contact != 11:
-                    messagebox.showerror("Error", "Contact number must be 11-digits")
-                    return
-            except ValueError:
-                messagebox.showerror("Error", "Invalid Contact Number. Only enter numbers.")
-                return
-            
-            if (re.fullmatch(email_pattern, self.email)):
-                pass
-            else:
-                messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
-                return
-            
-            messagebox.showinfo("Registration Success", "Thank you for registering. You may now proceed to payment.")
-            self.show_frame("TitleScreen")
-
-            
-        if name == "TransfereeProfile":
-            for entry in [tprof.FnameInput, tprof.MnameInput, tprof.LnameInput, tprof.addressInput, 
-                              tprof.prevschoolInput, tprof.prevgwaInput, tprof.numInput, 
-                              tprof.birthInput, tprof.emailInput]:
-                if entry.get() == "":
-                    messagebox.showerror("Error", "Please fill in all the required fields.")
-                    return
                 
-            if tprof.genderValue == "":
-                messagebox.showerror("Error", "Please fill in all the required fields.")
-                return
+        if prof.genderValue == "":
+            messagebox.showerror("Error", "Please fill in all the required fields.")
+            return
             
-            self.first = tprof.FnameValue.get()
-            self.middle = tprof.MnameValue.get()
-            self.last = tprof.LnameValue.get()
-            self.address = tprof.addressValue.get()
-            self.prevschool = tprof.prevschoolValue.get()
-            self.prevgwa = tprof.prevgwaValue.get()
-            self.contact = tprof.numValue.get()
-            self.bday = tprof.birthValue.get()
-            self.gender = tprof.genderValue.get()
-            self.email = tprof.emailValue.get()
+        self.first = prof.FnameValue.get()
+        self.middle = prof.MnameValue.get()
+        self.last = prof.LnameValue.get()
+        self.address = prof.addressValue.get()
+        self.prevschool = prof.prevschoolValue.get()
+        self.prevgwa = prof.prevgwaValue.get()
+        self.contact = prof.numValue.get()
+        self.bday = prof.birthValue.get()
+        self.gender = prof.genderValue.get()
+        self.email = prof.emailValue.get()
 
-            try:
-                float(self.prevgwa)
-                prevgwa = float(self.prevgwa)
-                if prevgwa > 100:
-                    messagebox.showerror("Error", "General Weighted Average must not exceed 100.")
-                    return
-                elif prevgwa < 0:
-                    messagebox.showerror("Error", "General Weighted Average cannot be below 0.")
-                    return
-            except ValueError:
-                messagebox.showerror("Error", "Invalid General Weighted Average. Only enter numbers.")
+        try:
+            float(self.prevgwa)
+            prevgwa = float(self.prevgwa)
+            if prevgwa > 100:
+                messagebox.showerror("Error", "General Weighted Average must not exceed 100.")
                 return
+            elif prevgwa < 0:
+                messagebox.showerror("Error", "General Weighted Average cannot be below 0.")
+                return
+        except ValueError:
+            messagebox.showerror("Error", "Invalid General Weighted Average. Only enter numbers.")
+            return
             
-            try:
-                int(self.contact)
-                contact = len(self.contact)
-                if contact != 11:
-                    messagebox.showerror("Error", "Contact number must be 11-digits")
-                    return
-            except ValueError:
-                messagebox.showerror("Error", "Invalid Contact Number. Only enter numbers.")
+        try:
+            int(self.contact)
+            contact = len(self.contact)
+            if contact != 11:
+                messagebox.showerror("Error", "Contact number must be 11-digits")
                 return
+        except ValueError:
+            messagebox.showerror("Error", "Invalid Contact Number. Only enter numbers.")
+            return
             
-            if (re.fullmatch(email_pattern, self.email)):
-                pass
-            else:
-                messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
-                return
+        if (re.fullmatch(email_pattern, self.email)):
+            pass
+        else:
+            messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
+            return
+            
+        self.recordInformation(name)
+        messagebox.showinfo("Registration Success", "Thank you for registering. You may now proceed to payment.")
+        self.show_frame("TitleScreen")
 
-            messagebox.showinfo("Registration Success", "Thank you for registering. You may now proceed to payment.")
-            self.show_frame("TitleScreen")
 
+    def recordInformation(self, name):
+        fprog = self.frames["FreshmenProgram"]
+        fprof = self.frames["FreshmenProfile"]
+        tprog = self.frames["TransfereeProgram"]
+        tprof = self.frames["TransfereeProfile"]
 
-    def recordInformation():
+        prog = None
+        prof = None
+
+        if name == "FreshmenProfile":
+            prog = fprog
+            prof = fprof
+        elif name == "TransfereeProfile":
+            prog = tprog
+            prof = tprof
+
+        first = prof.FnameValue.get()
+        middle = prof.MnameValue.get()
+        last = prof.LnameValue.get()
+        address = prof.addressValue.get()
+        prevschool = prof.prevschoolValue.get()
+        prevgwa = prof.prevgwaValue.get()
+        contact = prof.numValue.get()
+        bday = prof.birthValue.get()
+        gender = prof.genderValue.get()
+        email = prof.emailValue.get()
+        yearlvl = prog.yearValue.get()
+        degree = prog.degreeValue.get()
+        program = prog.programValue.get()
+
         conn = sqlite3.connect("database.db")
         cursor = conn.cursor()
-        cursor.execute("""INSERT INTO StudentProfile VALUES (
-                       :fname, :mname, :lname, :address, :school, :gwa, :)""")
+        cursor.execute("""INSERT INTO StudentProfile (
+                       FirstName, MiddleName, LastName, Address, PreviousSchool, PreviousGWA, 
+                       ContactNumber, Birthday, Gender, Email) 
+                       VALUES (
+                       :fname, :mname, :lname, :address, :school, :gwa, :contact, :bday, 
+                       :gender, :email)""", {
+                       'fname': first, 'mname': middle, 
+                       'lname': last, 'address': address, 'school': prevschool, 
+                       'gwa': prevgwa, 'contact': contact, 'bday': bday, 
+                       'gender': gender, 'email': email})
+        
+        cursor.execute("""INSERT INTO StudentProgram (
+                       YearLevel, Degree, Program) VALUES (
+                       :yearlvl, :degree, :program)""", {
+                       'yearlvl': yearlvl, 'degree': degree, 
+                       'program': program  
+                       })
+        conn.commit()
+        conn.close()
 
 
 def connectToDatabase():
@@ -274,9 +256,12 @@ def connectToDatabase():
                        Birthday TEXT,
                        Gender TEXT,
                        Email TEXT)""")
+        
         cursor.execute("""CREATE TABLE IF NOT EXISTS StudentProgram(
+                       YearLevel TEXT,
                        Degree TEXT,
                        Program TEXT)""")
+        
         conn.commit()
         conn.close
 

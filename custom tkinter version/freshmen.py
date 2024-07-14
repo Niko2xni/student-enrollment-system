@@ -1,13 +1,12 @@
 import customtkinter as ctk
-from tkinter import messagebox
 
 
 class FreshmenProgram(ctk.CTkFrame):
     def __init__(self, parent, controller):
         ctk.CTkFrame.__init__(self, parent)
-
         self.degreeValue = ctk.StringVar()
         self.programValue = ctk.StringVar()
+        self.yearValue = ctk.StringVar()
 
         back_btn = ctk.CTkButton(self, text="Back", font=("verdana", 16, "bold"), 
                     command=lambda: controller.return_home("FreshmenProgram"))
@@ -32,6 +31,14 @@ class FreshmenProgram(ctk.CTkFrame):
                             font=("verdana", 12), variable=self.programValue)
         program_choice.set("")
         program_choice.pack(anchor='nw', padx=100, pady=(10, 0))
+
+        year_lbl = ctk.CTkLabel(self, text="Year Level", font=("verdana", 20))
+        year_lbl.pack(anchor='nw', padx=60, pady=(10, 10))
+
+        year_choice = ctk.CTkComboBox(self, values=["1st Year 1st Sem"], width=200, 
+                        font=("verdana", 12), variable=self.yearValue)
+        year_choice.set("")
+        year_choice.pack(anchor='nw', padx=100, pady=(10, 0))
 
         proceed_btn = ctk.CTkButton(self, text="Proceed", font=("verdana", 16, "bold"), 
                         command=lambda: controller.proceed_to_profile("FreshmenProgram"))

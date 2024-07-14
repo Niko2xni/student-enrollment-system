@@ -123,7 +123,7 @@ class TransfereeProfile(ctk.CTkFrame):
         self.numInput = ctk.CTkEntry(self, textvariable=self.numValue)
         self.numInput.place(x=480, y=130)
 
-        self.birthInput = ctk.CTkEntry(self)
+        self.birthInput = ctk.CTkEntry(self, textvariable=self.birthValue)
         self.birthInput.place(x=480, y=180)
         self.birthInput.insert(0, "mm/dd/yyyy")
         self.birthInput.bind("<1>", lambda event: controller.select_date(self.birthInput))
