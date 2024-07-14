@@ -143,20 +143,20 @@ class MainApplication(ctk.CTk):
             messagebox.showerror("Error", "Please fill in all the required fields.")
             return
             
-        self.first = prof.FnameValue.get()
-        self.middle = prof.MnameValue.get()
-        self.last = prof.LnameValue.get()
-        self.address = prof.addressValue.get()
-        self.prevschool = prof.prevschoolValue.get()
-        self.prevgwa = prof.prevgwaValue.get()
-        self.contact = prof.numValue.get()
-        self.bday = prof.birthValue.get()
-        self.gender = prof.genderValue.get()
-        self.email = prof.emailValue.get()
+        first = prof.FnameValue.get()
+        middle = prof.MnameValue.get()
+        last = prof.LnameValue.get()
+        address = prof.addressValue.get()
+        prevschool = prof.prevschoolValue.get()
+        prevgwa = prof.prevgwaValue.get()
+        contact = prof.numValue.get()
+        bday = prof.birthValue.get()
+        gender = prof.genderValue.get()
+        email = prof.emailValue.get()
 
         try:
-            float(self.prevgwa)
-            prevgwa = float(self.prevgwa)
+            float(prevgwa)
+            prevgwa = float(prevgwa)
             if prevgwa > 100:
                 messagebox.showerror("Error", "General Weighted Average must not exceed 100.")
                 return
@@ -168,8 +168,8 @@ class MainApplication(ctk.CTk):
             return
             
         try:
-            int(self.contact)
-            contact = len(self.contact)
+            int(contact)
+            contact = len(contact)
             if contact != 11:
                 messagebox.showerror("Error", "Contact number must be 11-digits")
                 return
@@ -177,7 +177,7 @@ class MainApplication(ctk.CTk):
             messagebox.showerror("Error", "Invalid Contact Number. Only enter numbers.")
             return
             
-        if (re.fullmatch(email_pattern, self.email)):
+        if (re.fullmatch(email_pattern, email)):
             pass
         else:
             messagebox.showerror("Error", "Invalid email. Please enter a valid email.")
